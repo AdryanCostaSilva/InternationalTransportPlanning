@@ -1,3 +1,8 @@
+# Trabalho de Grafos
+# Algoritmo Floyd-Warshall
+# Integrantes: Adryan Costa, Hassan Ali, Hussein Ali, Murilo Zimerman, Victor Augusto
+# Disciplina: Resolução de Problemas com Grafos
+
 import networkx as nx
 import matplotlib.pyplot as plt
 
@@ -35,8 +40,6 @@ def floyd_warshall(grafo):
                dist[i][j] = dist[i][k] + dist[k][j]
                pred[i][j] = pred[k][j]
    
-
-   print(dist, pred)
    return dist, pred
 
 def imprimir_matriz(matriz, desig, tit):
@@ -161,10 +164,10 @@ MA = [
 menores_caminhos, predecessores = floyd_warshall(MA)
 
 imprimir_matriz(menores_caminhos, cidades,
-                "Matriz de caminhos m�nimos entre cada par de v�rtices:")
+                "Matriz de caminhos mínimos entre cada par de vértices:")
 
 imprimir_rotas(predecessores, menores_caminhos, cidades, 
-               "\nRotas dos menores caminhos entre cada par de v�rtices:")
+               "\nRotas dos menores caminhos entre cada par de vértices:")
 
 imprimir_pares_sem_conexao(menores_caminhos, cidades)
 
